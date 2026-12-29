@@ -48,6 +48,8 @@ function mapSearchEntry(data: RawSearchItem, searchKey: string): MetacriticSearc
     recordType: data.typeId as RecordType,
     title: data.title,
     slug: data.slug,
+    // Unannounced titles carry 0 or nothing at all.
+    year: data.premiereYear || null,
     criticScoreValue: data.criticScoreSummary?.score ?? 0,
     must: Boolean(data.mustSee || data.mustWatch || data.mustPlay),
     similarity: getMatchScore(data.title, searchKey),

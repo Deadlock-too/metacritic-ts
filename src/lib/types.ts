@@ -11,6 +11,11 @@ export type MetacriticSearchEntry = {
   recordType: RecordType
   title: string
   slug: string
+  /**
+   * The year the title first came out, or `null` when Metacritic gives none.
+   * Two titles with the same name (a film and its remake) differ only by this.
+   */
+  year: number | null
   must: boolean
   /** The critic score as a bare number (the search API only exposes this). */
   criticScoreValue: number
@@ -66,6 +71,7 @@ export type RawSearchItem = {
   typeId: number
   title: string
   slug: string
+  premiereYear?: number | null
   criticScoreSummary?: { score: number }
   mustSee?: boolean
   mustWatch?: boolean

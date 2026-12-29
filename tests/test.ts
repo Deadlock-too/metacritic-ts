@@ -65,6 +65,17 @@ describe('MetacriticService – search', () => {
     expect(result.data[0].must).toBe(true)
   })
 
+  test('carries the year a title came out, null when Metacritic gives none', async () => {
+    const service = new MetacriticService({
+      fetch: async () => new Response(searchFixture),
+      retries: 0,
+      minSimilarity: 0,
+    })
+    const result = await service.search('The Last of Us', { sortBySimilarity: false })
+    if (!result.success) throw new Error('expected success')
+    expect(result.data.map((e) => e.year)).toEqual([2020, 2022, 2023, null])
+  })
+
   test('can leave the API ordering untouched', async () => {
     const result = await makeService(happyHandler()).search('The Last of Us', { sortBySimilarity: false })
     expect(result.success).toBe(true)

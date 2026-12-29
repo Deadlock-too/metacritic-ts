@@ -51,6 +51,7 @@ describe('Integration – MetacriticService search', () => {
     expect(entry.recordType).toBe(RecordType.Game)
     expect(entry.title).toBe('Elden Ring')
     expect(entry.slug).toBe('elden-ring')
+    expect(entry.year).toBe(2022)
     expect(entry.criticScoreValue).toBeGreaterThan(90)
     expect(entry.similarity).toBe(1)
   })
@@ -61,6 +62,15 @@ describe('Integration – MetacriticService search', () => {
     if (!result.success) throw new Error(result.error)
     expect(result.data[0].recordType).toBe(RecordType.TVShow)
     expect(result.data[0].title).toBe('Breaking Bad')
+    expect(result.data[0].year).toBe(2008)
+  })
+
+  test('tells a remake from its original by the year', async () => {
+    const result = await service.search('The Lion King', { recordType: RecordType.Movie })
+    expect(result.success).toBe(true)
+    if (!result.success) throw new Error(result.error)
+    const years = result.data.filter((entry) => entry.title === 'The Lion King').map((entry) => entry.year)
+    expect(years).toEqual(expect.arrayContaining([1994, 2019]))
   })
 
   test('returns an empty result set for an unknown title', async () => {
