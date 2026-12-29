@@ -73,6 +73,12 @@ describe('Integration – MetacriticService search', () => {
     expect(years).toEqual(expect.arrayContaining([1994, 2019]))
   })
 
+  test.each(['Face/Off', 'What If...?', 'Tom & Jerry'])('finds a title with a mark of its own: %s', async (title) => {
+    const result = await service.search(title)
+    if (!result.success) throw new Error(result.error)
+    expect(result.data.map((entry) => entry.title)).toContain(title)
+  })
+
   test('returns an empty result set for an unknown title', async () => {
     const result = await service.search('ThisGameDoesNotExistAndShouldNotBeFound', {
       recordType: RecordType.Game,

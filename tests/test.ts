@@ -76,6 +76,12 @@ describe('MetacriticService – search', () => {
     expect(result.data.map((e) => e.year)).toEqual([2020, 2022, 2023, null])
   })
 
+  test('keeps a slash or a question mark of the title out of the address', async () => {
+    const urls: string[] = []
+    await makeService(happyHandler(), urls).search('Face/Off?')
+    expect(new URL(urls[0]).pathname).toMatch(/\/search\/Face%2FOff%3F\/web$/)
+  })
+
   test('can leave the API ordering untouched', async () => {
     const result = await makeService(happyHandler()).search('The Last of Us', { sortBySimilarity: false })
     expect(result.success).toBe(true)
