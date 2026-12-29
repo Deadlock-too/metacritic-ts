@@ -145,7 +145,10 @@ export class MetacriticService extends BaseScraperService {
   }
 
   private buildSearchUrl(searchKey: string, recordType?: RecordType): URL {
-    const url = new URL(MetacriticService.SEARCH_URL + encodeURIComponent(searchKey) + '/web')
+    // Even encoded, a question mark in the path gets an answer that is not the search's;
+    // the search ignores punctuation, so leaving it out loses nothing.
+    const words = searchKey.replace(/\?/g, ' ').trim()
+    const url = new URL(MetacriticService.SEARCH_URL + encodeURIComponent(words) + '/web')
     if (recordType) {
       url.searchParams.append('mcoTypeId', recordType.toString())
     }

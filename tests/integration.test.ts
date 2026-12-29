@@ -73,8 +73,12 @@ describe('Integration – MetacriticService search', () => {
     expect(years).toEqual(expect.arrayContaining([1994, 2019]))
   })
 
-  test.each(['Face/Off', 'What If...?', 'Tom & Jerry'])('finds a title with a mark of its own: %s', async (title) => {
-    const result = await service.search(title)
+  test.each([
+    ['Face/Off', 'Face/Off'],
+    ['What If...?', "Marvel's What If...?"],
+    ['Tom & Jerry', 'Tom & Jerry'],
+  ])('finds a title with a mark of its own: %s', async (words, title) => {
+    const result = await service.search(words)
     if (!result.success) throw new Error(result.error)
     expect(result.data.map((entry) => entry.title)).toContain(title)
   })
