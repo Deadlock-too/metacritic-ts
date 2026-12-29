@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.4.0
+
+### Minor Changes
+
+- [#31](https://github.com/Deadlock-too/metacritic-ts/pull/31) [`0db2637`](https://github.com/Deadlock-too/metacritic-ts/commit/0db2637d575664bf96afaabf059adaaf86b02e9d) Thanks [@Deadlock-too](https://github.com/Deadlock-too)! - Search results carry `year`, the year a title first came out, or `null` when Metacritic gives none. It is what tells a remake from its original, since the two share a name. `getEntryDetail(entry)` fetches the detail of the entry you picked, without searching again.
+
+### Patch Changes
+
+- [#31](https://github.com/Deadlock-too/metacritic-ts/pull/31) [`60153f2`](https://github.com/Deadlock-too/metacritic-ts/commit/60153f2dabb984567dbce6072f588002048b6277) Thanks [@Deadlock-too](https://github.com/Deadlock-too)! - A title with a slash, a question mark or a hash (`Face/Off`, `What If...?`) is searched whole: those marks used to cut the address short.
+
 ## 1.3.0
 
 ### Minor Changes
