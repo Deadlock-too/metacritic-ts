@@ -145,7 +145,7 @@ export class MetacriticService extends BaseScraperService {
   }
 
   private buildSearchUrl(searchKey: string, recordType?: RecordType): URL {
-    const url = new URL(MetacriticService.SEARCH_URL + encodeURI(searchKey) + '/web')
+    const url = new URL(MetacriticService.SEARCH_URL + encodeURIComponent(searchKey) + '/web')
     if (recordType) {
       url.searchParams.append('mcoTypeId', recordType.toString())
     }
