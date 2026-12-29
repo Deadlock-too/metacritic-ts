@@ -152,7 +152,7 @@ type DetailResult = { success: true; data: MetacriticEntry | null } | Failure
 
 ### `MetacriticSearchEntry`
 
-`id`, `recordType`, `title`, `slug`, `must`, `criticScoreValue` (the critic score as a number), `similarity`.
+`id`, `recordType`, `title`, `slug`, `year` (the year it first came out, or `null` when Metacritic gives none), `must`, `criticScoreValue` (the critic score as a number), `similarity`.
 
 ### `MetacriticEntry`
 
