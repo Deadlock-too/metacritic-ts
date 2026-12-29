@@ -129,6 +129,7 @@ controller.abort()
 - `constructor(options?: number | ScraperOptions)` — `ScraperOptions` extends the HTTP options (`timeout`, `retries`, `retryDelay`, `fetch`, `userAgents`, `logger`) with `minSimilarity`.
 - `search(searchKey, options?): Promise<SearchResult>` — `options` is `{ recordType?, sortBySimilarity?, signal? }`.
 - `getDetail(searchKey, recordType, options?): Promise<DetailResult>` — `options` is `{ sortBySimilarity?, signal? }`.
+- `getEntryDetail(entry, options?): Promise<DetailResult>` — the detail of an entry `search` returned, without searching again; `options` is `{ signal? }`. Use it when you pick the entry yourself, such as a remake by its `year`.
 
 > For `getDetail`, `sortBySimilarity` (default `true`) is important: with `false`, the first API result may not be the one you are looking for.
 
