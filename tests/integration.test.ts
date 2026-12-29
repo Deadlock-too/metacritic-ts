@@ -84,6 +84,17 @@ describe('Integration – MetacriticService search', () => {
 })
 
 describe('Integration – MetacriticService getDetail', () => {
+  test('fetches the detail of the entry picked by its year', async () => {
+    const search = await service.search('The Lion King', { recordType: RecordType.Movie })
+    if (!search.success) throw new Error(search.error)
+    const remake = search.data.find((entry) => entry.title === 'The Lion King' && entry.year === 2019)
+    if (!remake) throw new Error('no 2019 entry')
+    const result = await service.getEntryDetail(remake)
+    if (!result.success) throw new Error(result.error)
+    expect(result.data?.id).toBe(remake.id)
+    expect(result.data?.criticScore.score).toBe(remake.criticScoreValue)
+  })
+
   test('fetches game detail from Metacritic', async () => {
     const result = await service.getDetail('Elden Ring', RecordType.Game)
     expect(result.success).toBe(true)

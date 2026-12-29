@@ -1,5 +1,5 @@
 import { parseDetailJsonResult, parseSearchJsonResult } from './parser'
-import { DetailResult, RecordType, SearchEntryResult, SearchResult } from './types'
+import { DetailResult, MetacriticSearchEntry, RecordType, SearchEntryResult, SearchResult } from './types'
 import {
   BaseScraperService,
   HttpError,
@@ -108,11 +108,22 @@ export class MetacriticService extends BaseScraperService {
       return fail('No matching entry found', { kind: 'notFound' })
     }
 
-    const top = searchResult.data[0]
+    return this.getEntryDetail({ ...searchResult.data[0], recordType }, { signal: options.signal })
+  }
+
+  /**
+   * The detail of one entry {@link search} returned, with no search of its own.
+   * For when the caller picked the entry itself, a remake by its year for
+   * instance, where {@link getDetail} would take the closest title.
+   */
+  async getEntryDetail(
+    entry: Pick<MetacriticSearchEntry, 'slug' | 'recordType' | 'must'>,
+    options: { signal?: AbortSignal } = {},
+  ): Promise<DetailResult> {
     let body: string
     try {
       const response = await this.http.request(
-        this.buildDetailUrl(top.slug, recordType),
+        this.buildDetailUrl(entry.slug, entry.recordType),
         { headers: REQUEST_HEADERS },
         options.signal,
       )
@@ -126,7 +137,7 @@ export class MetacriticService extends BaseScraperService {
     }
 
     try {
-      return ok(parseDetailJsonResult(body, top.must))
+      return ok(parseDetailJsonResult(body, entry.must))
     } catch (error) {
       this.logger.error('Failed to parse the Metacritic detail response:', error)
       return failFrom(error, SUBJECT, 'parse')

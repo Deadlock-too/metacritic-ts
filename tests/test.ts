@@ -377,6 +377,22 @@ describe('MetacriticService – request shape', () => {
   })
 })
 
+describe('MetacriticService – getEntryDetail', () => {
+  test('asks for the page of the entry given, with no search', async () => {
+    const urls: string[] = []
+    const result = await makeService(happyHandler(), urls).getEntryDetail({
+      slug: 'the-last-of-us-part-ii',
+      recordType: RecordType.Game,
+      must: true,
+    })
+    if (!result.success) throw new Error('expected success')
+    expect(result.data?.title).toBe('The Last of Us Part II')
+    expect(result.data?.must).toBe(true)
+    expect(urls).toHaveLength(1)
+    expect(urls[0]).toContain('games/the-last-of-us-part-ii/web')
+  })
+})
+
 describe('MetacriticService – getDetail', () => {
   test('returns the detail for the best match', async () => {
     const result = await makeService(happyHandler()).getDetail('The Last of Us Part II', RecordType.Game)
